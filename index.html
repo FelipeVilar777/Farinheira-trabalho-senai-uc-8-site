@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farinheira • Cantinho da Farinha</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --farinha: #F5EDE3;
+            --creme: #FAF4EB;
+            --bege: #E8D9C2;
+            --verde-suave: #A8B5A2;
+            --marrom-claro: #C4A484;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--creme);
+            color: #4A3F35;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--marrom-claro), var(--bege));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: 2px; }
+        .subtitle { font-size: 1.1rem; opacity: 0.95; font-style: italic; }
+        
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--farinha);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4A3F35;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        
+        .tab-btn:hover { background: var(--bege); transform: translateY(-3px); }
+        .tab-btn.active { background: var(--verde-suave); color: white; }
+        
+        main { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+        
+        .tab-content.active { display: block; }
+        
+        h2 {
+            color: var(--marrom-claro);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--bege);
+            padding-bottom: 0.8rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th { background: var(--farinha); font-weight: 600; }
+        tr:hover { background: #fdf8f0; }
+        .highlight { background: #f0f7eb; font-weight: 500; }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        
+        .chart-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--marrom-claro);
+            font-weight: 600;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--bege);
+            color: #4A3F35;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌾 Farinheira</div>
+        <div class="subtitle">Cantinho da Farinha • Qualidade desde 2026</div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <button class="tab-btn active" onclick="openTab(event, 'produtos')">Produtos</button>
+            <button class="tab-btn" onclick="openTab(event, 'clientes')">Clientes</button>
+            <button class="tab-btn" onclick="openTab(event, 'fornecedores')">Fornecedores</button>
+            <button class="tab-btn" onclick="openTab(event, 'estoque')">Estoque</button>
+            <button class="tab-btn" onclick="openTab(event, 'pessoal')">Gestão de Pessoas</button>
+            <button class="tab-btn" onclick="openTab(event, 'financeiro')">Financeiro</button>
+            <button class="tab-btn" onclick="openTab(event, 'vendas')">Vendas</button>
+            <button class="tab-btn" onclick="openTab(event, 'balanco')">Balanço Patrimonial</button>
+            <button class="tab-btn" onclick="openTab(event, 'dashboard')">Dashboard</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- PRODUTOS -->
+        <div id="produtos" class="tab-content active">
+            <h2>📋 Catálogo de Produtos</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Nome do Produto</th><th>Categoria</th><th>Preço de Venda</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>POLVILHO AZEDO A GRANEL</td><td>POLVILHO</td><td>-</td></tr>
+                    <tr><td>3</td><td>POLVILHO AZEDO DE MANDIOCA 1 KG</td><td>POLVILHO</td><td>R$ 4,70</td></tr>
+                    <tr><td>6</td><td>POLVILHO AZEDO DE MANDIOCA 25 KG</td><td>POLVILHO</td><td>R$ 111,00</td></tr>
+                    <tr><td>10</td><td>FÉCULA DE MANDIOCA 25 KG</td><td>FÉCULA</td><td>R$ 77,00</td></tr>
+                    <tr><td>14</td><td>FARINHA DE MANDIOCA BRANCA 50 KG</td><td>FARINHA</td><td>R$ 118,00</td></tr>
+                    <tr><td>17</td><td>FARINHA DE MANDIOCA AMARELA 50KG</td><td>FARINHA</td><td>R$ 123,00</td></tr>
+                    <tr><td>20</td><td>FARINHA DE MANDIOCA TORRADA 50KG</td><td>FARINHA</td><td>R$ 131,00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CLIENTES -->
+        <div id="clientes" class="tab-content">
+            <h2>👥 Clientes</h2>
+            <table>
+                <thead><tr><th>Nome</th><th>CNPJ</th><th>Cidade</th><th>Estado</th><th>Telefone</th><th>Condição de Pagamento</th></tr></thead>
+                <tbody>
+                    <tr><td>Alpha Comercial Ltda</td><td>54.381.843/6113-80</td><td>Teresina</td><td>PI</td><td>(64) 97932-9026</td><td>28 dias</td></tr>
+                    <tr><td>Nova Era Distribuidora</td><td>54.467.476/6202-22</td><td>Anápolis</td><td>GO</td><td>(63) 99381-8654</td><td>28 dias</td></tr>
+                    <tr><td>Sol Nascente Alimentos</td><td>79.386.835/7293-53</td><td>Uberlândia</td><td>MG</td><td>(63) 97198-5741</td><td>21 dias</td></tr>
+                    <tr><td>Pão de Queijo Alimentos</td><td>69.766.975/6117-99</td><td>Goiânia</td><td>GO</td><td>(66) 93540-6040</td><td>14 dias</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FORNECEDORES -->
+        <div id="fornecedores" class="tab-content">
+            <h2>🌾 Fornecedores</h2>
+            <table>
+                <thead><tr><th>Nome</th><th>CNPJ/CPF</th><th>Cidade</th><th>Estado</th><th>Condição</th><th>Prazo Entrega</th></tr></thead>
+                <tbody>
+                    <tr><td>Sítio Boa Mandioca</td><td>123.456.789-01</td><td>Cianorte</td><td>PR</td><td>À vista</td><td>2 dias</td></tr>
+                    <tr><td>Sítio Raiz Forte</td><td>987.654.321-00</td><td>Umuarama</td><td>PR</td><td>7 dias</td><td>3 dias</td></tr>
+                    <tr><td>Agro Mandioca Norte Ltda</td><td>12.345.678/0001-99</td><td>Paranavaí</td><td>PR</td><td>14 dias</td><td>5 dias</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ESTOQUE -->
+        <div id="estoque" class="tab-content">
+            <h2>📦 Estoque - 15/03/2026</h2>
+            <table>
+                <thead><tr><th>Produto</th><th>Estoque Inicial</th><th>Entrada</th><th>Saída</th><th>Estoque Atual</th></tr></thead>
+                <tbody>
+                    <tr><td>POLVILHO AZEDO A GRANEL</td><td>1.000</td><td>332.889</td><td>33.280</td><td class="highlight">300.609</td></tr>
+                    <tr><td>POLVILHO AZEDO DE MANDIOCA 25 KG</td><td>1.000</td><td>520</td><td>685</td><td class="highlight">835</td></tr>
+                    <tr><td>FARINHA DE MANDIOCA BRANCA 1KG</td><td>-</td><td>35.848</td><td>2.000</td><td class="highlight">33.848</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GESTÃO DE PESSOAS -->
+        <div id="pessoal" class="tab-content">
+            <h2>👷 Gestão de Pessoas</h2>
+            <table>
+                <thead><tr><th>Nome</th><th>Cargo</th><th>Setor</th><th>Salário</th><th>Total</th></tr></thead>
+                <tbody>
+                    <tr><td>Carlos Mendes</td><td>Gerente Industrial</td><td>Administrativo</td><td>R$ 5.500</td><td>R$ 8.618</td></tr>
+                    <tr><td>Juliana Rocha</td><td>Assistente Administrativo</td><td>Administrativo</td><td>R$ 2.200</td><td>R$ 3.457</td></tr>
+                    <tr><td>Patrícia Souza</td><td>Financeiro</td><td>Administrativo</td><td>R$ 2.600</td><td>R$ 6.449</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FINANCEIRO -->
+        <div id="financeiro" class="tab-content">
+            <h2>💰 Financeiro - Março/2026</h2>
+            <table>
+                <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Entrada</th><th>Saída</th><th>Saldo</th></tr></thead>
+                <tbody>
+                    <tr><td>01/03/2026</td><td>Saldo Inicial</td><td>-</td><td>-</td><td>-</td><td>R$ 800.000</td></tr>
+                    <tr><td>02/03/2026</td><td>Venda Alpha Comercial</td><td>Venda</td><td>R$ 78.850</td><td>-</td><td>R$ 830.080</td></tr>
+                    <tr><td>03/03/2026</td><td>Venda Nova Era</td><td>Venda</td><td>R$ 65.825</td><td>-</td><td>R$ 841.201</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- VENDAS -->
+        <div id="vendas" class="tab-content">
+            <h2>🛒 Vendas</h2>
+            <table>
+                <thead><tr><th>Data</th><th>Cliente</th><th>Valor Total</th></tr></thead>
+                <tbody>
+                    <tr><td>02/03/2026</td><td>Sítio Campo Fértil</td><td>R$ 78.850</td></tr>
+                    <tr><td>03/03/2026</td><td>Elite Comercial</td><td>R$ 65.825</td></tr>
+                    <tr><td>04/03/2026</td><td>Sítio Colheita Rica</td><td>R$ 72.750</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BALANÇO -->
+        <div id="balanco" class="tab-content">
+            <h2>📊 Balanço Patrimonial - 15/03/2026</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                <div>
+                    <h3>Ativo</h3>
+                    <p><strong>Caixa:</strong> R$ 778.656</p>
+                    <p><strong>Estoque:</strong> R$ 342.747</p>
+                    <p><strong>Imobilizado:</strong> R$ 14.500.000</p>
+                    <hr><p><strong>Total Ativo:</strong> <strong>R$ 15.621.403</strong></p>
+                </div>
+                <div>
+                    <h3>Passivo + Patrimônio</h3>
+                    <p><strong>Passivo Circulante:</strong> R$ 800.000</p>
+                    <p><strong>Capital Social:</strong> R$ 13.500.000</p>
+                    <p><strong>Lucros Acumulados:</strong> R$ 346.470</p>
+                    <hr><p><strong>Total:</strong> <strong>R$ 15.621.403</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="tab-content">
+            <h2>📈 Dashboard Geral - Março 2026</h2>
+            <div class="dashboard-grid">
+                <div class="chart-container"><div class="chart-title">Composição do Custo de Mão de Obra</div><canvas id="maoObraChart" height="280"></canvas></div>
+                <div class="chart-container"><div class="chart-title">Composição do Resultado</div><canvas id="resultadoChart" height="280"></canvas></div>
+                <div class="chart-container"><div class="chart-title">Composição do Ativo</div><canvas id="ativoChart" height="280"></canvas></div>
+                <div class="chart-container"><div class="chart-title">Composição do Passivo</div><canvas id="passivoChart" height="280"></canvas></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Farinheira Cantinho da Farinha • Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        window.onload = function() {
+            // Gráfico Mão de Obra
+            new Chart(document.getElementById('maoObraChart'), { type: 'pie', data: { labels: ['Salários','Vale Alimentação','Premiação','INSS','FGTS','Provisão 13º'], datasets: [{ data: [62,13,7,8,5,5], backgroundColor: ['#4A90E2','#E67E22','#27AE60','#9B59B6','#F1C40F','#E74C3C'] }] }, options: { responsive: true, plugins: { legend: { position: 'right' } } }});
+            
+            // Gráfico Resultado
+            new Chart(document.getElementById('resultadoChart'), { type: 'pie', data: { labels: ['Custo','Imposto de Venda','Lucro Líquido','Despesa','Imposto do Lucro'], datasets: [{ data: [53,19,15,8,5], backgroundColor: ['#E74C3C','#3498DB','#2ECC71','#F1C40F','#9B59B6'] }] }, options: { responsive: true, plugins: { legend: { position: 'right' } } }});
+            
+            // Gráfico Ativo
+            new Chart(document.getElementById('ativoChart'), { type: 'pie', data: { labels: ['Imobilizado','Disponível','Estoque'], datasets: [{ data: [93,5,2], backgroundColor: ['#2ECC71','#3498DB','#E67E22'] }] }, options: { responsive: true, plugins: { legend: { position: 'right' } } }});
+            
+            // Gráfico Passivo
+            new Chart(document.getElementById('passivoChart'), { type: 'pie', data: { labels: ['Capital Social','Passivo Não Circulante','Passivo Circulante','Lucros Acumulados'], datasets: [{ data: [87,5,6,2], backgroundColor: ['#2ECC71','#E74C3C','#3498DB','#9B59B6'] }] }, options: { responsive: true, plugins: { legend: { position: 'right' } } }});
+        };
+    </script>
+</body>
+</html>
